@@ -1,0 +1,265 @@
+{
+  "repository": "Listening Room and research notes",
+  "deposits": [
+    {
+      "id": "M5100",
+      "title": "Water conditions for living materials",
+      "creator": "User role · attribution pending",
+      "date": "2025-10-17",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "mycelium",
+        "water"
+      ],
+      "related_ids": [],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M5100.txt",
+      "sha256": "16ed2103f7af5a8d8d731c6e1f5659399d29e1bf0f08b8974b954deea7d18bf1",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M5100"
+      }
+    },
+    {
+      "id": "M5106",
+      "title": "Cost as a design constraint",
+      "creator": "User role · attribution pending",
+      "date": "2025-10-17",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "garden",
+        "affordability"
+      ],
+      "related_ids": [
+        {
+          "relation": "adds constraint",
+          "id": "M5100"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M5106.txt",
+      "sha256": "7da84e80a87b8b34fbf3f7fe049a35309e42e2b15338306651d8fedb2212d71e",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M5106"
+      }
+    },
+    {
+      "id": "M5102",
+      "title": "Choosing the next experiments",
+      "creator": "User role · attribution pending",
+      "date": "2025-10-24",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "planning",
+        "priorities"
+      ],
+      "related_ids": [
+        {
+          "relation": "follows",
+          "id": "M5106"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M5102.txt",
+      "sha256": "ed3868ba62fe3da94c3b1cd2f45bcb7b454365b9c8fb02374ce00a2f8570d532",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M5102"
+      }
+    },
+    {
+      "id": "M6248",
+      "title": "Interior walls and exterior crops",
+      "creator": "User role · attribution pending",
+      "date": "2025-11-27",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "architecture",
+        "plants"
+      ],
+      "related_ids": [],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M6248.txt",
+      "sha256": "7cd1d3abcec008da73027205a5494255ab23d996c729abe6fa758e3287dee1f0",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M6248"
+      }
+    },
+    {
+      "id": "M6247",
+      "title": "Why the first drawings failed",
+      "creator": "User role · attribution pending",
+      "date": "2025-11-27",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "revision",
+        "expansion"
+      ],
+      "related_ids": [
+        {
+          "relation": "revises",
+          "id": "M6248"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M6247.txt",
+      "sha256": "a454927f4dcd2406ed54b746f75cc4aa70aa80d02b1725bb93e2179a67537821",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M6247"
+      }
+    },
+    {
+      "id": "M6242",
+      "title": "The structural elements grow",
+      "creator": "User role · attribution pending",
+      "date": "2025-11-27",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "mycelium",
+        "structure"
+      ],
+      "related_ids": [
+        {
+          "relation": "clarifies",
+          "id": "M6247"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M6242.txt",
+      "sha256": "c59335e92d71735a97611abe506c64fcc4a7eedb5926115b60bee696133da31f",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M6242"
+      }
+    },
+    {
+      "id": "M6254",
+      "title": "A fixed camera across stages",
+      "creator": "User role · attribution pending",
+      "date": "2025-11-26",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "visualization",
+        "sequence"
+      ],
+      "related_ids": [
+        {
+          "relation": "precedes",
+          "id": "M6242"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M6254.txt",
+      "sha256": "e1dda21a5d4237c85254d4d647e38dcc7376bd3d0847d88b5b96fb5f956ab9fb",
+      "source": {
+        "platform": "chatgpt",
+        "record": "M6254"
+      }
+    },
+    {
+      "id": "M1181",
+      "title": "Singing the Odyssey",
+      "creator": "User role · attribution pending",
+      "date": "2026-07-19",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "music",
+        "voice"
+      ],
+      "related_ids": [],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M1181.txt",
+      "sha256": "a2126df2f99fd8ca5845c61b67a2ab0e570d05abd494fe3fa34e0db4a5b7bef9",
+      "source": {
+        "platform": "claude",
+        "record": "M1181"
+      }
+    },
+    {
+      "id": "M1670",
+      "title": "Reading Pearl",
+      "creator": "User role · attribution pending",
+      "date": "2026-09-23",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "poetry",
+        "Lee Sharks"
+      ],
+      "related_ids": [],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M1670.txt",
+      "sha256": "82c010664eb1cec5b91d7d57d9b469bfe907b713c6f5291e711679523208ee8c",
+      "source": {
+        "platform": "claude",
+        "record": "M1670"
+      }
+    },
+    {
+      "id": "M1677",
+      "title": "A preference for singing",
+      "creator": "User role · attribution pending",
+      "date": "2026-09-23",
+      "description": "Verbatim user-role passage. Editorial title and links.",
+      "content_type": "text/plain",
+      "license": "Unlicensed — review pending",
+      "substrate": "Conversation export. AI-assisted selection and indexing.",
+      "keywords": [
+        "voice",
+        "correction"
+      ],
+      "related_ids": [
+        {
+          "relation": "same conversation",
+          "id": "M1670"
+        }
+      ],
+      "version": 1,
+      "status": "review",
+      "full_text_path": "data/texts/M1677.txt",
+      "sha256": "011121bc4fe58dbfd5e351a79fa48590cc31cd120b27d7d5176c5f0714b36b86",
+      "source": {
+        "platform": "claude",
+        "record": "M1677"
+      }
+    }
+  ]
+}

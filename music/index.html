@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#132f30"><title>Living Architecture Lab · Listening Room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f5ef;color:#173434}button,input,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #de8545}main{max-width:1280px;margin:auto;display:grid;grid-template-columns:40% 60%}header{position:sticky;top:0;height:100dvh;background:radial-gradient(ellipse at 0% 40%,#235954,#123333 70%);padding:clamp(20px,3vw,48px);color:#fbf8ed;display:flex;flex-direction:column;justify-content:center;gap:18px}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#d2e8d9}h1,h2,p{margin:0}h1,h2{font:normal clamp(34px,3.9vw,60px)/1.05 Georgia,serif;letter-spacing:-.03em}#record{align-self:center;display:grid;place-items:center;width:min(29vw,32vh);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#0c2022 0 2px,#223839 3px,#101e20 4px);box-shadow:0 10px 35px #07141488;position:relative}#record:before{position:absolute;inset:0;content:'';border-radius:50%;background:conic-gradient(transparent,#fbe8bd2b,transparent 30%,transparent 48%,#d4f5f21c,transparent 80%)}#record div{display:grid;place-items:center;border-radius:50%;background:#ffb981;color:#3a2724;width:43%;aspect-ratio:1;font:italic 2em Georgia;transform:rotate(-15deg)}#record div:after{content:'';position:absolute;top:46%;width:8%;height:8%;border-radius:50%;background:#132f30}#record span{position:relative;bottom:20%}.run #record div{animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(345deg)}}@media(prefers-reduced-motion:reduce){.run #record div{animation:none}}
+#name{display:block;font:24px/1.2 Georgia;overflow-wrap:anywhere;max-height:3.65em;overflow:auto}#meta,#msg,small{font-size:14px}#meta{color:#bdded6}#msg{color:#ffce9f}audio{width:100%;height:44px;display:block;margin:10px 0}.buttons{display:flex;align-items:center;justify-content:space-between;gap:4px}.buttons button{padding:10px 6px;font-size:15px}.buttons #shuffle{background:#ffbb88;color:#102928;border-radius:30px;padding:11px 20px;font-weight:650}a{color:inherit}#original{font-size:14px}section{padding:36px 5%}h2{font-size:40px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}input,select{min-width:0;padding:11px;border-radius:8px;background:#fff;border:1px solid #c6d5cc}input{width:100%;cursor:text}select{flex:auto;max-width:100%}#count{color:#49645f;margin:10px 0}li{display:flex;align-items:center;gap:12px;border-top:1px solid #ccd9d2;padding:8px 0}li:hover,li.on{background:#e3ede5}ul{list-style:none;margin:0;padding:0}.song{flex:1;text-align:left;display:grid;grid-template-columns:32px 1fr;align-items:center;gap:8px;padding:6px 0;overflow-wrap:anywhere}.song small{color:#47665e;display:block;margin-bottom:3px}.disc{display:grid;place-items:center;border-radius:50%;background:#d9e7df;height:32px;font-size:13px}.on .disc{background:#1b514b;color:white}.star{font-size:24px;min-width:38px}#more{margin:18px 0;padding:12px;background:#dce7dc;border-radius:9px}footer{font-size:14px;color:#47665e;margin:24px 0}
+@media(max-width:760px){main{display:block}header{height:auto;z-index:2;padding:15px 18px 10px;gap:7px}#record{display:none}h1{font-size:30px}.eyebrow{font-size:11px}#name{font-size:19px;max-height:2.5em}section{padding:18px}h2{font-size:30px}audio{margin:5px 0}.buttons button{padding:7px 4px}.buttons #shuffle{padding:8px 16px}}@media(max-height:640px){header{position:relative;height:auto}#record{display:none}}
+</style></head>
+<body><main><header><div class=eyebrow>Living Architecture Lab</div><h1>Listening room</h1><div id=record aria-hidden=true><div><span>LAL</span></div></div>
+<div><div id=meta></div><div id=name aria-live=polite>Choose a track or shuffle</div>
+<audio id=audio controls preload=none></audio><div class=buttons><button id=prev>Previous</button><button id=shuffle>Shuffle</button><button id=next>Next</button><button id=heart class=star aria-label="Favorite current track">♡</button></div>
+<select id=jump style="color:#123333;width:100%" aria-label="Jump within recording" hidden></select><div id=msg role=status></div><a id=original hidden>Open audio file</a></div></header>
+<section><a href="../index.html">← Intellectual archive</a><h2>Recordings</h2><p id="hold">Review edition. No recordings cleared for distribution. Audition local files without uploading them.</p><input id="local" type="file" multiple accept="audio/*"><div class=filters><input type=search id=q placeholder="Search title, date or reference" aria-label="Search"><select id=source aria-label="Collection"><option value="">Full recordings</option><option value=0>Original archive</option><option value=1>Additional recordings</option><option value=2>Short excerpts</option></select><select id=year aria-label="Year"><option value="">All years</option></select><select id=likes aria-label="Saved tracks"><option>Everything</option><option>Favorites</option></select></div>
+<p id=count></p><ul id=list></ul><button id=more>Show more</button><footer>Favorites apply only to catalog recordings. Local files disappear on reload. Long recordings have seamless two-minute chapters. Shuffle plays full tracks unless you choose Short excerpts. Dates reflect filenames or available recording metadata.</footer></section></main>
+<script>
+const tracks=[], $=id=>document.getElementById(id),audio=$('audio'),types=['Archive','Additional recording','Short excerpt']
+$('local').onchange=e=>{
+ for(const f of e.target.files){
+ let id='local-'+tracks.length
+ tracks.push([id,'Local',f.name,0,'',f.name,URL.createObjectURL(f)])}
+ $('source').selectedIndex=$('year').selectedIndex=$('likes').selectedIndex=0;$('q').value='';update()
+}
+let favorites=new Set(),current=null,view=[],limit=40,order=[]
+try{favorites=new Set(JSON.parse(localStorage.getItem('lab-preview-hearts-v1')||'[]'))}catch{}
+for(let y of new Set(tracks.map(t=>t[1].split('-')[0])))$('year').add(new Option(y,y))
+const label=t=>t[1]+'   ·   '+types[t[3]],heart=t=>favorites.has(t?.[0])?'♥':'♡'
+function update(){let term=$('q').value.trim().toLowerCase()
+ view=tracks.filter(t=>(!$('source').value?t[3]!==2:t[3]===$('source').selectedIndex-1)&&t[1].startsWith($('year').value)&&(!$('likes').selectedIndex||favorites.has(t[0]))&&(t[1]+' '+t[2]+' '+t[5]).toLowerCase().includes(term))
+ limit=40;render()}
+function toggle(t){if(!t||t[1]==="Local")return;favorites.has(t[0])?favorites.delete(t[0]):favorites.add(t[0]);try{localStorage.setItem('lab-preview-hearts-v1',JSON.stringify([...favorites]))}catch{}if($('likes').selectedIndex)update();else render()}
+function render(){
+ $('count').textContent=view.length?view.length.toLocaleString()+' tracks':'No matching tracks. Choose a local audio file above.'
+ $('heart').textContent=heart(current);$('list').replaceChildren()
+ for(let t of view.slice(0,limit)){
+ const row=document.createElement('li'),b=document.createElement('button'),star=document.createElement('button')
+ if(t===current)row.className='on'
+ b.className='song';b.innerHTML='<span class="disc">▶</span><span><small></small></span>'
+ b.querySelector('small').textContent=label(t);b.lastChild.append(t[2]);b.onclick=()=>play(t)
+ star.className='star';star.textContent=heart(t);star.setAttribute('aria-label','Favorite '+t[2]);star.onclick=()=>toggle(t)
+ row.append(b,star);$('list').append(row)}
+ $('more').hidden=view.length<=limit}
+function chapter(t){
+ const x=$('jump')
+ const media=audio
+ x.hidden=true;x.replaceChildren()
+ media.onloadedmetadata=()=>{
+  const seconds=media.duration
+  if(t[3]===2||!Number.isFinite(seconds)||seconds<480)return
+  const starts=[]
+  for(let at=0;at<seconds-30;at+=120)starts.push(at)
+  const fmt=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
+  x.replaceChildren()
+  starts.forEach((at,i)=>x.add(new Option('Chapter '+(i+1)+'  ·  '+fmt(at)+' – '+fmt(starts[i+1]||seconds),String(at))))
+  x.hidden=false
+  x.onchange=()=>{media.currentTime=Number(x.value)}
+  media.ontimeupdate=()=>{if(document.activeElement!==x)x.selectedIndex=Math.min(starts.length-1,Math.floor(media.currentTime/120))}
+ }
+ media.ontimeupdate=null
+}
+function play(t,remember=true){
+ if(!t)return
+ if(remember&&current&&current!==t)order.push(current)
+ current=t;$('name').textContent=t[2];$('meta').textContent=label(t);$('msg').textContent=''
+ const url=t[6]
+ $('original').href=url;$('original').hidden=true;audio.src=url;chapter(t)
+ audio.play().catch(e=>{if(current===t&&e.name!=='AbortError')error()});render()}
+function error(){$('msg').textContent='If this format won’t play, try opening the file directly.';$('original').hidden=false}
+audio.onerror=error;audio.onplaying=()=>document.body.classList.add('run');audio.onpause=()=>document.body.classList.remove('run')
+$('next').onclick=()=>play(view[(view.indexOf(current)+1)%view.length]);audio.onended=()=>{if(view.indexOf(current)>=0&&view.indexOf(current)<view.length-1)$('next').click()}
+$('prev').onclick=()=>play(order.pop()||view[Math.max(0,view.indexOf(current)-1)],false)
+$('shuffle').onclick=()=>{let a=view.length>1?view.filter(t=>t!==current):view;play(a[Math.floor(Math.random()*a.length)])}
+$('heart').onclick=()=>toggle(current);$('more').onclick=()=>{limit+=60;render()}
+for(let id of ['q','year','source','likes'])$(id).oninput=update
+update()
+</script></body></html>

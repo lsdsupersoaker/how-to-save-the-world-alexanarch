@@ -1,0 +1,1 @@
+Turn this map into standardized image prompts (one per stage, same camera angle).
