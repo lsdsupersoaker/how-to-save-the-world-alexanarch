@@ -1,11 +1,30 @@
 {
-  "title": "Alice Thornburgh · Listening Room",
-  "catalog": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json",
-  "guide": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/llms.txt",
-  "browse": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/ai",
-  "player": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/",
-  "search": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json?q={query}&limit=20",
+  "title": "Listening Room on GitHub",
   "method": "GET",
-  "pagination": "Follow next until null",
+  "instructions": "Parse the body field of each release as JSON. Append filename to audio_prefix.",
+  "columns": [
+    "filename",
+    "title",
+    "date",
+    "collection"
+  ],
+  "volumes": [
+    {
+      "release": "https://api.github.com/repos/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/tags/room-audio-1",
+      "audio_prefix": "https://github.com/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/download/room-audio-1/"
+    },
+    {
+      "release": "https://api.github.com/repos/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/tags/room-audio-2",
+      "audio_prefix": "https://github.com/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/download/room-audio-2/"
+    },
+    {
+      "release": "https://api.github.com/repos/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/tags/room-audio-3",
+      "audio_prefix": "https://github.com/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/download/room-audio-3/"
+    },
+    {
+      "release": "https://api.github.com/repos/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/tags/room-audio-4",
+      "audio_prefix": "https://github.com/lsdsupersoaker/how-to-save-the-world-alexanarch/releases/download/room-audio-4/"
+    }
+  ],
   "rights": "Listening and curation only. No training or redistribution."
 }

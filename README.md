@@ -2,7 +2,9 @@
 
 [Listening Room](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/) · [GitHub player and AI access](music/) · [Search recordings](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/ai) · [Live catalog](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json)
 
-The music player loads the current public Listening Room at runtime. The research notes remain a review edition. This repository does not grant reuse or training rights. Do not commit private material or credentials.
+[Independent GitHub recordings](https://github.com/lsdsupersoaker/how-to-save-the-world-alexanarch/releases) · [GitHub assistant guide](https://raw.githubusercontent.com/lsdsupersoaker/how-to-save-the-world-alexanarch/main/music/README.md)
+
+The GitHub player loads its catalog and recordings from GitHub Releases. The main player and GitHub mirror can differ during synchronization. The research notes remain a review edition. This repository does not grant reuse or training rights. Do not commit private material or credentials.
 
 ## Reading and extending
 
@@ -12,7 +14,7 @@ Add a UTF-8 file in data/texts and a unique stable ID in data/registry.json. Kee
 
 ## Media
 
-The live music catalog is separate from the optional static release manifest below. See [music](music/) for current access.
+The GitHub Releases catalog is separate from the optional static release manifest below. See [music](music/) for current access.
 
 The player adapts the existing Listening Room, retaining filtering, shuffle, favorites and chapter navigation. Prefer an independent HTTPS object store with stable, opaque public paths, correct audio MIME types, byte-range seeking and a second preservation copy. Seekable MP3 or M4A derivatives improve portability. Keep unmodified originals offline. A public preservation service or release asset is an alternative for cleared, fixed editions. Private or revocable material stays outside public mirrors and Git history.
 
