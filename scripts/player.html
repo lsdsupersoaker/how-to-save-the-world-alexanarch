@@ -8,8 +8,8 @@
 <div><div id=meta></div><div id=name aria-live=polite>Choose a track or shuffle</div>
 <audio id=audio controls preload=none></audio><div class=buttons><button id=prev>Previous</button><button id=shuffle>Shuffle</button><button id=next>Next</button><button id=heart class=star aria-label="Favorite current track">♡</button></div>
 <select id=jump style="color:#123333;width:100%" aria-label="Jump within recording" hidden></select><div id=msg role=status></div><a id=original hidden>Open audio file</a></div></header>
-<section><a href="../index.html">← Intellectual archive</a><h2>Recordings</h2><p id="hold">Review edition. No recordings cleared for distribution. Audition local files without uploading them.</p><input id="local" type="file" multiple accept="audio/*"><div class=filters><input type=search id=q placeholder="Search title, date or reference" aria-label="Search"><select id=source aria-label="Collection"><option value="">Full recordings</option><option value=0>Original archive</option><option value=1>Additional recordings</option><option value=2>Short excerpts</option></select><select id=year aria-label="Year"><option value="">All years</option></select><select id=likes aria-label="Saved tracks"><option>Everything</option><option>Favorites</option></select></div>
-<p id=count></p><ul id=list></ul><button id=more>Show more</button><footer>Favorites apply only to catalog recordings. Local files disappear on reload. Long recordings have seamless two-minute chapters. Shuffle plays full tracks unless you choose Short excerpts. Dates reflect filenames or available recording metadata.</footer></section></main>
+<section><a href="../index.html">← Intellectual archive</a><h2>Recordings</h2><p id="hold"><a href="https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/">Live player and feedback</a> · <a href="https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/ai">AI access</a> · <span id="sync" role="status">Loading public recordings…</span> Local files stay on this device.</p><input id="local" type="file" multiple accept="audio/*"><div class=filters><input type=search id=q placeholder="Search title, date or reference" aria-label="Search"><select id=source aria-label="Collection"><option value="">Full recordings</option><option value=0>Original archive</option><option value=1>Additional recordings</option><option value=2>Short excerpts</option></select><select id=year aria-label="Year"><option value="">All years</option></select><select id=likes aria-label="Saved tracks"><option>Everything</option><option>Favorites</option></select></div>
+<p id=count></p><ul id=list></ul><button id=more>Show more</button><footer>Favorites here stay on this device. Use the live player to leave feedback. Local files disappear on reload. Long recordings have seamless two-minute chapters. Shuffle plays full tracks unless you choose Short excerpts. Dates reflect filenames or available recording metadata.</footer></section></main>
 <script>
 const tracks=MEDIA_JSON, $=id=>document.getElementById(id),audio=$('audio'),types=['Archive','Additional recording','Short excerpt']
 $('local').onchange=e=>{
@@ -27,7 +27,7 @@ function update(){let term=$('q').value.trim().toLowerCase()
  limit=40;render()}
 function toggle(t){if(!t||t[1]==="Local")return;favorites.has(t[0])?favorites.delete(t[0]):favorites.add(t[0]);try{localStorage.setItem('lab-preview-hearts-v1',JSON.stringify([...favorites]))}catch{}if($('likes').selectedIndex)update();else render()}
 function render(){
- $('count').textContent=view.length?view.length.toLocaleString()+' tracks':'No matching tracks. Choose a local audio file above.'
+ $('count').textContent=view.length?view.length.toLocaleString()+' tracks':'No matching tracks.'
  $('heart').textContent=heart(current);$('list').replaceChildren()
  for(let t of view.slice(0,limit)){
  const row=document.createElement('li'),b=document.createElement('button'),star=document.createElement('button')
@@ -70,4 +70,24 @@ $('shuffle').onclick=()=>{let a=view.length>1?view.filter(t=>t!==current):view;p
 $('heart').onclick=()=>toggle(current);$('more').onclick=()=>{limit+=60;render()}
 for(let id of ['q','year','source','likes'])$(id).oninput=update
 update()
+async function syncCatalog(){
+ try{
+ const res=await fetch('https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json',{cache:'no-store',credentials:'omit'})
+ if(!res.ok)throw Error()
+ const data=await res.json()
+ if(data.tracks.length!==data.total||data.next)throw Error()
+ const seen=new Set(tracks.map(t=>t[0]))
+ const years=new Set(Array.from($('year').options,o=>o.value))
+ for(const t of data.tracks){
+ if(seen.has(t.id)||!/^[a-f0-9]{24}$/.test(t.id)||!t.audio.startsWith('https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/audio/'+t.id+'.'))continue
+ seen.add(t.id)
+ tracks.push([t.id,t.date,t.title,0,'',t.collection+' '+t.id,t.audio])
+ const year=t.date.split('-')[0]
+ if(!years.has(year)){$('year').add(new Option(year,year));years.add(year)}
+ }
+ update()
+ $('sync').textContent=data.total.toLocaleString()+' public recordings.'
+ }catch{$('sync').textContent='Catalog unavailable. Try the live player or reload.'}
+}
+syncCatalog()
 </script></body></html>

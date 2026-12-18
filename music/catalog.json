@@ -1,0 +1,11 @@
+{
+  "title": "Alice Thornburgh · Listening Room",
+  "catalog": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json",
+  "guide": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/llms.txt",
+  "browse": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/ai",
+  "player": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/",
+  "search": "https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json?q={query}&limit=20",
+  "method": "GET",
+  "pagination": "Follow next until null",
+  "rights": "Listening and curation only. No training or redistribution."
+}

@@ -1,6 +1,8 @@
 # Listening Room and research notes
 
-Private review edition for Lee Sharks. Publication and reuse rights are pending. Open index.html locally, or use music/index.html to audition audio from your device. The player reads local files in the browser and does not upload them. The release catalog is intentionally empty. No invitation URL, storage keys, correspondence, original media or private database belongs here.
+[Listening Room](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/) · [GitHub player and AI access](music/) · [Search recordings](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/ai) · [Live catalog](https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/catalog.json)
+
+The music player loads the current public Listening Room at runtime. The research notes remain a review edition. This repository does not grant reuse or training rights. Do not commit private material or credentials.
 
 ## Reading and extending
 
@@ -9,6 +11,8 @@ The chronological index connects ten verbatim user-role messages to their text f
 Add a UTF-8 file in data/texts and a unique stable ID in data/registry.json. Keep prior versions, record corrections with related_ids and update rights only after review. Run python3 build.py from this directory. It validates text hashes and resolves links before rebuilding the static search and record pages. Review the changed files before committing. This project has no deployment workflow.
 
 ## Media
+
+The live music catalog is separate from the optional static release manifest below. See [music](music/) for current access.
 
 The player adapts the existing Listening Room, retaining filtering, shuffle, favorites and chapter navigation. Prefer an independent HTTPS object store with stable, opaque public paths, correct audio MIME types, byte-range seeking and a second preservation copy. Seekable MP3 or M4A derivatives improve portability. Keep unmodified originals offline. A public preservation service or release asset is an alternative for cleared, fixed editions. Private or revocable material stays outside public mirrors and Git history.
 
