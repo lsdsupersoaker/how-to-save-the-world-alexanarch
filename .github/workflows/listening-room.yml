@@ -15,7 +15,7 @@ jobs:
   mirror:
     if: github.repository == 'lsdsupersoaker/how-to-save-the-world-alexanarch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
